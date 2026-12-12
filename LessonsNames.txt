@@ -1,0 +1,12 @@
+Open CV tuto
+
+Lesson 2: Input/Output
+Lesson 3: Basic operation
+Lesson 4: Color spaces
+Lesson 5: Blurring
+Lesson 6: Treshold
+Lesson 7: Edge detection
+Lesson 8: Drawing
+Lesson 9: Contours
+Project 1: Color detection
+Project 2: Face analyzer
