@@ -1,15 +1,13 @@
 import numpy as np
 import cv2
 
-def get_limits(color):
-    
-    c = np.uint8([[color]]) # here insert the bgr values which you want to convert to hsv
+def get_limits(color, h_range=10, s_min=150, v_min=120):
+    c = np.uint8([[color]])  # couleur en BGR
     hsvC = cv2.cvtColor(c, cv2.COLOR_BGR2HSV)
-    
-    lowerLimit = hsvC[0][0][0] - 10, 130, 100
-    upperLimit = hsvC[0][0][0] + 10, 255, 255
+    h = int(hsvC[0][0][0])   # int() évite le débordement uint8
 
-    lowerLimit = np.array(lowerLimit, dtype=np.uint8)
-    upperLimit = np.array(upperLimit, dtype=np.uint8)
+    # max/min gardent H dans la plage valide d'OpenCV (0 à 179)
+    lowerLimit = np.array([max(h - h_range, 0), s_min, v_min], dtype=np.uint8)
+    upperLimit = np.array([min(h + h_range, 179), 255, 255], dtype=np.uint8)
 
     return lowerLimit, upperLimit
